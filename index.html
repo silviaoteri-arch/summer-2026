@@ -231,6 +231,11 @@ async function init(){
     Object.keys(remote).forEach(function(k){DATA[k]=remote[k];});
   }
   render();
+  try{
+    var sc=document.getElementById("timeline-scroll");
+    var i=ALL_DAYS.indexOf("2027-03-27");
+    if(sc&&i>=0)sc.scrollLeft=i*COL_W;
+  }catch(e){}
   setInterval(async function(){
     var r=await fbGet();
     if(r&&Object.keys(r).length>0){
